@@ -1,0 +1,8 @@
+{% extends 'navbar.html' %}
+{% block content %}
+<form action="{% url 'orders' %}" method="POST">
+    {% csrf_token %}
+    <input type="hidden" value="{{user.username}}" name="username">
+    <input type="submit">
+</form>
+{% endblock %}

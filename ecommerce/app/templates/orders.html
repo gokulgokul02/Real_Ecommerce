@@ -1,0 +1,145 @@
+{% extends 'navbar.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+body {
+    background: #f9f9fb;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.orders-list {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.order-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.order-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.order-image {
+    width: 90px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid #eee;
+}
+
+.order-details h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+    font-weight: 600;
+}
+
+.order-details p.price {
+    margin: 5px 0 0;
+    color: #28a745;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.invoice-icon {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.invoice-icon:hover {
+    transform: scale(1.1);
+}
+
+.track-btn {
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+}
+
+.track-btn:hover {
+    background: linear-gradient(135deg, #0056b3, #004099);
+    transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .order-item {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .order-left {
+        margin-bottom: 15px;
+        width: 100%;
+    }
+
+    .order-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+</style>
+
+<h1 style="text-align:center; margin: 30px 0; color:#222;">Your Orders</h1>
+
+<div class="orders-list">
+    {% for order in orders %}
+    <div class="order-item">
+        <div class="order-left">
+            <img src="{{ order.product.product_image.url }}" alt="{{ order.product.product_name }}" class="order-image">
+            <div class="order-details">
+                <h3>{{ order.product.product_name }}</h3>
+                <p class="price">₹{{ order.product.product_price|floatformat:2 }}</p>
+            </div>
+        </div>
+        <div class="order-actions">
+            <a href="{% url 'invoice' order.id %}">
+                <img src="{% static 'invoice.png' %}" alt="Invoice" class="invoice-icon">
+            </a>
+           
+            <a href="{% url 'status' order.id %}" class="track-btn">Track Status</a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align:center; font-size:18px; color:#777;">You have no orders yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

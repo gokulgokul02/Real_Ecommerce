@@ -1,0 +1,112 @@
+{% extends 'admin_dashboard.html' %}
+{% block content %}
+<style>
+    h1 {
+        color: #2c3051;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    /* Horizontal menu bar */
+    .horizontal_box_view ul {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .horizontal_box_view ul a {
+        text-decoration: none;
+    }
+
+    .horizontal_box_view ul li {
+        background-color: #4fd1c5;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .horizontal_box_view ul li:hover {
+        background-color: #3bb0a7;
+        transform: translateY(-3px);
+    }
+
+    /* Boxes section */
+    .boxes {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .box {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        width: 250px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .box h2 {
+        font-size: 18px;
+        color: #2c3051;
+        margin-bottom: 10px;
+    }
+
+    .box span {
+        font-size: 28px;
+        font-weight: bold;
+        color: #4fd1c5;
+        display: block;
+        margin-top: 5px;
+    }
+
+    /* Make link box clickable */
+    .boxes a {
+        text-decoration: none;
+    }
+</style>
+
+<h1>ADMIN DASHBOARD</h1>
+
+<div class="horizontal_box_view">
+    <ul>
+        <a href="{url 'user_details'}"><li>Users Details</li></a>
+        <a href="{% url 'admin_products' %}"><li>Products</li></a>
+        <a href="{% url 'admin_orders' %}"><li>Order Management</li></a>
+    </ul>
+</div>
+
+<div class="boxes">
+    <a href="{% url 'user_details' %}">
+    <div class="box">
+        <h2>Total Users</h2>
+        <span>{{ total_users }}</span>
+    </div>
+    </a>
+     <a href="{% url 'admin_products' %}">
+    <div class="box">
+        <h2>Total Products</h2>
+        <span>{{ total_products }}</span>
+    </div>
+    </a>
+    <a href="{% url 'admin_orders' %}">
+        <div class="box">
+            <h2>Orders</h2>
+            <span>{{ total_orders }}</span>
+        </div>
+    </a>
+</div>
+{% endblock %}

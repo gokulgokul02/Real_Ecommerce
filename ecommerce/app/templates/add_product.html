@@ -1,0 +1,92 @@
+{% extends 'admin_dashboard.html' %}
+{% block content %}
+
+<style>
+    .add-product-container {
+        max-width: 500px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .add-product-container h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    .add-product-container input[type="text"],
+    .add-product-container input[type="number"],
+    .add-product-container input[type="file"],
+    .add-product-container select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        transition: border 0.3s;
+    }
+
+    .add-product-container input:focus,
+    .add-product-container select:focus {
+        border-color: #3498db;
+    }
+
+    .add-product-container input[type="submit"] {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+
+    .add-product-container input[type="submit"]:hover {
+        background: #2980b9;
+    }
+</style>
+
+<div class="add-product-container">
+    <h1>Add Products</h1>
+    <form id="productForm" action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" placeholder="Name of Product" name="product_name" required>
+        <input type="number" placeholder="Price" name="product_price" required>
+        <input type="text" placeholder="Description" name="product_description" required>
+        
+        <select name="product_category" required>
+            <option value="">-- Select Category --</option>
+            <option value="mobile">Mobiles</option>
+            <option value="tv">TV</option>
+            <option value="laptop">Laptops</option>
+            <option value="tablet">Tablets</option>
+            <option value="camera">Cameras</option>
+            <option value="audio">Audio Devices</option>
+            <option value="appliances">Home Appliances</option>
+            <option value="furniture">Furniture</option>
+            <option value="clothing">Clothing</option>
+            <option value="sports">Sports & Fitness</option>
+            <option value="books">Books</option>
+        </select>
+
+        <input type="file" name="product_image" required>
+         <input type="number" name="product_stock" placeholder="No.Of Stocks" required>
+        <input type="submit" value="Add Product">
+    </form>
+</div>
+
+
+<script>
+    document.getElementById("productForm").addEventListener("submit", function(event) {
+        alert("✅ Product has been added successfully!");
+    });
+</script>
+
+{% endblock %}

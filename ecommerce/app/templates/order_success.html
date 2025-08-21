@@ -1,0 +1,158 @@
+{% extends 'navbar.html' %}
+{% block content %}
+<style>
+.order_placed_animations {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh; /* Full screen */
+    width: 100vw;  /* Ensure full width */
+    background: linear-gradient(135deg, #f0f9ff, #cbebff);
+    position: relative;
+    overflow: hidden; /* Prevent scrollbars from confetti */
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Success circle */
+.checkmark {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #4CAF50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pop 0.4s ease forwards, pulse 1.5s infinite ease-in-out 1s;
+    box-shadow: 0 0 0 rgba(76, 175, 80, 0.6);
+}
+.checkmark svg {
+    width: 60px;
+    height: 60px;
+    stroke: white;
+    stroke-width: 5;
+    fill: none;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: draw 0.6s ease forwards 0.4s;
+}
+
+/* Animations */
+@keyframes pop {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+@keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.6); }
+    70% { box-shadow: 0 0 0 25px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+/* Success text */
+.success-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards 1.2s;
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: gold;
+    border-radius: 50%;
+    animation: sparkle 1s ease infinite;
+}
+@keyframes sparkle {
+    0%, 100% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.5); opacity: 1; }
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    animation: fall linear forwards;
+}
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Button (Centered Below Message) */
+.go-to-orders {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #4CAF50;
+    color: white;
+    font-weight: bold;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.4s ease;
+}
+.go-to-orders.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.go-to-orders:hover {
+    background: #43a047;
+}
+</style>
+
+<div class="order_placed_animations">
+    <div class="checkmark">
+        <svg viewBox="0 0 52 52">
+            <path d="M14 27l7 7 17-17"></path>
+        </svg>
+    </div>
+    <div class="success-text">Order Placed Successfully!</div>
+    <a href="{% url 'orders' %}" class="go-to-orders">Go to Orders</a>
+</div>
+
+<script>
+// Confetti
+for (let i = 0; i < 50; i++) {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    document.querySelector('.order_placed_animations').appendChild(confetti);
+
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.background = `hsl(${Math.random() * 360}, 70%, 50%)`;
+    confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+    confetti.style.animationDelay = Math.random() * 1 + 's';
+}
+
+// Sparkles
+for (let i = 0; i < 8; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    document.querySelector('.order_placed_animations').appendChild(sparkle);
+
+    sparkle.style.left = Math.random() * 100 + 'vw';
+    sparkle.style.top = Math.random() * 50 + 'vh';
+    sparkle.style.animationDelay = Math.random() + 's';
+}
+
+// Show button after animations
+setTimeout(() => {
+    document.querySelector('.go-to-orders').classList.add('show');
+}, 2500);
+</script>
+{% endblock %}
